@@ -1,0 +1,72 @@
+﻿@layout Layout.BlankLayout
+@page "/login"
+@using BookEase.Client.Services.ApiServices
+
+@rendermode InteractiveWebAssembly
+
+@inject IAccountService AccountService;
+
+<PageTitle>Login</PageTitle>
+
+<div class="container">
+    <h1 class="text-primary fw-bold text-center mb-4">Login</h1>
+    <EditForm EditContext="_editContext" OnSubmit="SubmitAsync">
+        <div class="d-flex">
+            <div class="card mx-auto w-auto">
+                <div class="card-body py-5 px-5 border-0">
+                    <div class="mb-3">
+                        <label class="text-primary fw-bold mb-1" for="credentials">Email / Username</label>
+                        <InputText class="form-control rounded-pill w-100" @bind-Value="_user.Credentials" id="credentials" />
+                        <ValidationMessage For="@(() => _user.Credentials)" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="text-primary fw-bold mb-1" for="password">Password</label>
+                        <InputText class="form-control rounded-pill w-100" type="@(IsPasswordShown ? "text" : "password")" @bind-Value="_user.Password" id="password" />
+                        <ValidationMessage For="@(() => _user.Password)" />
+                    </div>
+                    <div class="mb-5">
+                        <InputCheckbox class="form-check-input border-dark fw-bold check-input-login" @bind-Value="IsPasswordShown" id="showPassword" />
+                        <label class="form-check-label text-dark small" for="showPassword">Show Password</label>
+                    </div>
+                    <div class="mb-3 d-flex justify-content-between gap-5">
+                        <div class="form-check">
+                            <InputCheckbox class="form-check-input border-primary fw-bold" @bind-Value="_user.ShouldRememberCredentials" id="rememberMe" />
+                            <label class="form-check-label text-primary fw-bold" for="rememberMe">Remember me</label>
+                        </div>
+                        <a class="link-underline link-underline-opacity-0 fw-bold link-primary text-end" href="#">Forgot password?</a>
+                    </div>
+                    <div class="d-flex justify-content-center mb-4">
+                        <button class="btn btn-primary rounded-pill fw-bold px-3 py-2" type="submit"
+                            disabled="@(_editContext != null ? (!_editContext.Validate() || !_editContext.IsModified()) : false)">
+                            Submit
+                        </button>
+                    </div>
+                    <p class="d-inline fw-bold text-primary">Not registered yet?</p>
+                    <a class="link-underline link-underline-opacity-0 d-inline text-dark fw-bold" href="/registration">Create an account</a>
+                </div>
+            </div>
+        </div>
+    </EditForm>
+</div>
+
+@code {
+    UserLoginData _user = new UserLoginData();
+    EditContext? _editContext;
+    bool IsPasswordShown = false;
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(_user);
+
+        _editContext.EnableDataAnnotationsValidation();
+        _editContext.Validate();
+    }
+
+    async void SubmitAsync() {
+        bool isSuccesfull = await AccountService.LoginAsync(_user);
+
+        if(isSuccesfull) {
+            
+        }
+    }
+}

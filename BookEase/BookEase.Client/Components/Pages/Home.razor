@@ -1,0 +1,147 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<div class="py-4">
+    <div class="container">
+        <div class="p-5 bg-white rounded-3 border">
+            <h5 class="text-primary fw-bold">An appointment booking service</h5>
+            <div class="row">
+                <div class="pt-5 pt-md-0 col-md d-flex align-items-center">
+                    <h1 class="fw-bold text-primary">Book it. Done. On time, every time.</h1>
+                </div>
+                <div class="col-md">
+                    <img class="img-fluid" src="/img/bookease-banner.png" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<hr />
+<div class="container-md text-center my-5">
+    <span class="bg-secondary py-2 px-4 text-white rounded-pill fw-bold">How to book an appointment</span>
+    <h1 class="fw-bold mx-auto mt-5 mb-4">Steps</h1>
+    <div class="row g-3">
+        @foreach (var step in Steps)
+        {
+            <div class="col-md">
+                <div class="card text-center h-100">
+                    <div class="card-body bg-white py-3 rounded-3">
+                        <img class="mx-auto" src="/img/icons/calendar.jpg" />
+                        <div class="py-4">
+                            <h3 class="fw-bold text-secondary card-title">@step.Name</h3>
+                            <p class="card-text">@step.Description</p>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<hr />
+<div class="my-4">
+    <h1 class="text-center fw-bold px-4">Most popular categories</h1>
+    <div class="container-md py-4">
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+            @for (int i = 0; i < 4; i++)
+            {
+                <div class="col">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-3">
+                                    <img class="rounded-circle img-fluid" src="/img/categories/@(Categories[0].Id).png" />
+                                </div>
+                                <div class="col-9 py-2">
+                                    <h4 class="card-title text-secondary fw-bold">@(Categories[0].Name)</h4>
+                                    <p class="card-text">@Categories[0].Description</p>
+                                    <a class="link-underline link-underline-opacity-0 link-underline-opacity-0-hover text-secondary fw-bold" href="#">View category details ></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<hr />
+<div class="pt-4 pb-5 text-center">
+    <h1 class="fw-bold mb-4 px-4">Why you should choose us</h1>
+    <div class="container-md">
+        <div class="bg-white rounded-3 p-4 border">
+            <div class="row row-cols-1 row-cols-md-2 g-3 gx-5">
+                @foreach (var reason in Reasons)
+                {
+                    <div class="col">
+                        <div class="w-100 py-2 fw-bold bg-info rounded-pill">
+                            <span>@reason</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@code {
+    public struct Step
+    {
+        public string IconPath { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+    }
+
+    List<Step> Steps = new List<Step>()
+    {
+        new Step()
+        {
+            IconPath = "",
+            Name = "Access the categories",
+            Description = "And choose the right category"
+        },
+        new Step()
+        {
+            IconPath = "",
+            Name = "Access the service",
+            Description = "And choose the right specialist"
+        },
+        new Step()
+        {
+            IconPath = "",
+            Name = "Choose the right time",
+            Description = "And post the booking"
+        },
+    };
+
+    // to be implemented as statistics
+
+    public struct Category
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+    }
+
+    List<Category> Categories = new List<Category>
+    {
+        new Category()
+        {
+            Id = 1,
+            Name = "Some category",
+            Description = "Category description"
+        }
+    };
+
+    List<string> Reasons = new List<string>()
+    {
+        "Reason1",
+        "Reason1",
+        "Reason1",
+        "Reason1",
+        "Reason1",
+        "Reason1",
+    };
+}
+

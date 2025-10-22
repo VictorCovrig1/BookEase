@@ -1,0 +1,55 @@
+﻿@inject ToastService ToastService
+@rendermode InteractiveWebAssembly
+
+@if(_isShown)
+{
+    <div aria-live="polite" aria-atomic="true" class="@_toastMessageClass d-flex justify-content-end align-items-end w-100">
+        <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-body">
+                @_toastMessage
+            </div>
+        </div>
+    </div>
+}
+
+
+@code {
+    private bool _isShown { get; set; } = true;
+    private string? _toastType { get; set; } = "success";
+    private string? _toastMessage { get; set; } = "success";
+    private int _timeout { get; set; } = 3;
+    private string _toastMessageClass => _toastType switch
+    {
+        "success" => "text-bg-primary",
+        "error" => "text-bg-error",
+        _ => string.Empty
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        ToastService.OnShow += ShowAsync;
+        ToastService.OnHide += Hide;
+    }
+
+    private async void ShowAsync(string message, string type, int timeout)
+    {
+        _toastType = type;
+        _toastMessage = message;
+        _timeout = timeout;
+        _isShown = true;
+
+        await InvokeAsync(StateHasChanged);
+        if (_timeout > 0)
+        {
+            await Task.Delay(_timeout);
+            Hide();
+        }
+
+    }
+
+    private void Hide()
+    {
+        _isShown = false;
+        InvokeAsync(StateHasChanged); // Ensure the UI updates
+    }
+}

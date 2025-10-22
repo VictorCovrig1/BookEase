@@ -1,0 +1,135 @@
+﻿@layout Layout.BlankLayout
+@page "/registration"
+@rendermode InteractiveWebAssembly
+
+@inject CountryService CountryService
+
+<PageTitle>Registration</PageTitle>
+
+<div class="container my-5 my-md-4">
+    <h1 class="text-primary fw-bold text-center mb-4">Register</h1>
+    <EditForm EditContext="_editContext" FormName="RegisterForm" OnSubmit="Submit">
+        <div class="d-flex">
+            <div class="card mx-auto card-width">
+                <div class="card-body p-4 p-md-5 border-0 gap-5">
+                    <div class="row">
+                        <div class="col-md">
+                            <div class="mb-3">
+                                <label class="text-primary fw-bold mb-1" for="firstName">First Name</label>
+                                <InputText class="form-control rounded-pill w-100" @bind-Value="_user.FirstName" id="firstName" />
+                                <ValidationMessage For="@(() => _user.FirstName)" />
+                            </div>
+                        </div>
+                        <div class="col-md">
+                            <div class="mb-3">
+                                <label class="text-primary fw-bold mb-1" for="phone">Phone Number</label>
+                                <div class="input-group w-100">
+                                    <InputSelect id="countrySelect" class="form-control form-select rounded-end rounded-pill phone-countries" @bind-Value="SelectedPhoneCode">
+                                        @if (Countries != null)
+                                        {
+                                            foreach (var country in Countries)
+                                            {
+                                                var phoneCode = $"{country.CountryFlag} {country.PhoneCode}";
+                                                <option value="@phoneCode">@country.CountryFlag @country.PhoneCode</option>
+                                            }
+                                        }
+                                    </InputSelect>
+                                    <InputText class="form-control rounded-start rounded-pill w-50 phone-input" @bind-Value="_user.PhoneNumber" id="phone" />
+                                    <ValidationMessage For="@(() => _user.PhoneNumber)" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md">
+                            <div class="mb-3">
+                                <label class="text-primary fw-bold mb-1" for="lastName">Last Name</label>
+                                <InputText class="form-control rounded-pill w-100" @bind-Value="_user.LastName" id="lastName" />
+                                <ValidationMessage For="@(() => _user.LastName)" />
+                            </div>
+                        </div>
+                        <div class="col-md">
+                            <div class="mb-3">
+                                <label class="text-primary fw-bold mb-1" for="birthdate">Birth Date</label>
+                                <InputDate class="form-control rounded-pill w-100" @bind-Value="_user.BirthDate" id="birthdate" />
+                                <ValidationMessage For="@(() => _user.BirthDate)" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md">
+                            <div class="mb-3">
+                                <label class="text-primary fw-bold mb-1" for="username">Username</label>
+                                <InputText class="form-control rounded-pill w-100" @bind-Value="_user.Username" id="username" />
+                                <ValidationMessage For="@(() => _user.Username)" />
+                            </div>
+                        </div>
+                        <div class="col-md">
+                            <div class="mb-3">
+                                <label class="text-primary fw-bold mb-1" for="password">Password</label>
+                                <InputText type="@GetInputType()" class="form-control rounded-pill w-100" @bind-Value="_user.Password" id="password" />
+                                <ValidationMessage For="@(() => _user.Password)" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md">
+                            <div class="mb-3 mb-md-4">
+                                <label class="text-primary fw-bold mb-1" for="email">Email</label>
+                                <InputText class="form-control rounded-pill w-100" @bind-Value="_user.Email" id="email" />
+                                <ValidationMessage For="@(() => _user.Email)" />
+                            </div>
+                        </div>
+                        <div class="col-md">
+                            <div class="mb-4">
+                                <label class="text-primary fw-bold mb-1" for="confirmPassword">Confirm Password</label>
+                                <InputText type="@GetInputType()" class="form-control rounded-pill w-100" @bind-Value="_user.ConfirmPassword" id="confirmPassword" />
+                                <ValidationMessage For="@(() => _user.ConfirmPassword)" />
+
+                                <div class="form-check mt-2">
+                                    <InputCheckbox class="form-check-input border-dark check-input-login" @bind-Value="IsPasswordShown" id="showPassword" />
+                                    <p class="form-check-label text-dark small">Show Password</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center mb-3">
+                        <button class="btn btn-primary rounded-pill fw-bold px-3 py-2" type="submit"
+                            disabled="@(_editContext != null ? (!_editContext.Validate() || !_editContext.IsModified()) : false)">
+                            Submit
+                        </button>
+                    </div>
+                    <p class="d-inline fw-bold text-primary">Already have an account?</p>
+                    <a class="link-underline link-underline-opacity-0 d-inline text-dark fw-bold" href="/login">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </EditForm>
+</div>
+
+@code {
+    private UserRegisterData? _user;
+    private EditContext? _editContext;
+    private IEnumerable<Country>? Countries = null;
+    private string? SelectedPhoneCode;
+    private bool IsPasswordShown = false;
+
+    protected override async Task OnInitializedAsync() 
+    {
+        _user = new UserRegisterData();
+        _user.BirthDate = DateTime.Now;
+
+        _editContext = new EditContext(_user);
+        Countries = await CountryService.GetCountryDataAsync();
+
+        _editContext.EnableDataAnnotationsValidation();
+        _editContext.Validate();
+    }
+
+    private string GetInputType() => IsPasswordShown ? "text" : "password";
+
+    void Submit() 
+    {
+        
+    }
+}

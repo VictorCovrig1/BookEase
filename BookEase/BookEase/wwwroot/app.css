@@ -1,0 +1,167 @@
+﻿@font-face {
+    font-family: NotoColorEmojiLimited;
+    unicode-range: U+1F1E6-1F1FF;
+    src: url(https://raw.githack.com/googlefonts/noto-emoji/main/fonts/NotoColorEmoji.ttf);
+}
+
+:root {
+    --bs-primary-rgb: 31, 109, 132;
+    --bs-secondary-rgb: 0, 196, 204;
+    --bs-info-rgb: 240, 205, 255;
+    --bs-light-rgb: 235, 239, 244;
+    --bs-btn-disabled-bg: #299CBE;
+    --bs-btn-disabled-border-color: #299CBE;
+}
+
+html, body {
+    font-family: 'NotoColorEmojiLimited', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+h1:focus {
+    outline: none;
+}
+
+#blazor-error-ui {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+
+.img-small {
+    height: 2.5rem;
+}
+
+@media(max-width: 992px) {
+    .navbar {
+        --bs-navbar-padding-x: 1rem;
+    }
+}
+
+@media(min-width: 992px) {
+    .navbar {
+        --bs-navbar-padding-x: 2rem;
+    }
+}
+
+.focus-input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+@media(max-width: 992px) {
+    .search-textbox {
+        padding: 0;
+    }
+}
+
+@media (min-width: 767px) {
+    #toggleMenuButton {
+        display: none;
+    }
+}
+
+.form-check-input:checked {
+    background-color: #1F6D84;
+}
+
+.check-input-login:checked {
+    background-color: #000000;
+}
+
+.btn-secondary {
+    background-color: rgb(0, 196, 204);
+    border-color: rgb(0, 196, 204);
+}
+
+    .btn-secondary:hover {
+        background-color: rgb(1, 149, 149);
+        border-color: rgb(1, 149, 149);
+    }
+
+    .btn-secondary.active {
+        background-color: rgb(1, 149, 149);
+        border-color: rgb(1, 149, 149);
+    }
+
+
+.btn:first-child:active, .btn:last-child:active {
+    background-color: rgb(1, 149, 149);
+    border-color: rgb(1, 149, 149);
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: rgb(24, 82, 99);
+}
+
+.btn-primary, btn-primary:disabled {
+    background-color: rgb(31, 109, 132) !important;
+    border-color: rgb(31, 109, 132) !important;
+}
+
+    .btn-primary:hover {
+        background-color: rgb(1, 149, 149);
+        border-color: rgb(1, 149, 149);
+    }
+
+.link-primary:hover {
+    color: rgb(1, 149, 149) !important;
+}
+
+@media(max-width: 768px) {
+    .vh-100 {
+        height: fit-content !important;
+    }
+}
+
+@media(min-width: 768px) {
+    .card-width {
+        width: 70%;
+    }
+}
+
+@media(max-width: 1400px) {
+    .card-width {
+        width: 100%;
+    }
+}
+
+div.validation-message {
+    color: red;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.form-control.valid {
+    border-color: green;
+}
+
+.form-control.invalid {
+    border-color: red;
+}
+
+.form-control.phone-input.valid {
+    border-color: green green green #dee2e6;
+}
+
+.form-control.phone-countries.valid {
+    border-color: green #dee2e6 green green;
+}
+
+.phone-countries {
+    width: auto !important;
+}

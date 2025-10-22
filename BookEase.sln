@@ -1,0 +1,63 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36015.10
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookEase", "BookEase\BookEase\BookEase.csproj", "{36A2365D-C981-494C-AA85-06EB3C1507F6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookEase.Client", "BookEase\BookEase.Client\BookEase.Client.csproj", "{20C5A9DA-A3CC-4C5C-A8B5-E6D77A91C919}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookEase.Domain", "BookEase.Domain\BookEase.Domain.csproj", "{5A685F81-0D29-4C59-A5AE-E82FC6DDA770}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookEase.Infrastructure", "BookEase.Infrastructure\BookEase.Infrastructure.csproj", "{A6F057DF-8A6B-4B18-A715-F62A62FDDA99}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookEase.Application", "BookEase.Application\BookEase.Application.csproj", "{92061272-63DB-4740-BD95-80E3F508BB8E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csproj", "{B908D5E3-9ED2-49DB-A0DF-7D23D5F0673C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Server", "Server", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{36A2365D-C981-494C-AA85-06EB3C1507F6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36A2365D-C981-494C-AA85-06EB3C1507F6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36A2365D-C981-494C-AA85-06EB3C1507F6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36A2365D-C981-494C-AA85-06EB3C1507F6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{20C5A9DA-A3CC-4C5C-A8B5-E6D77A91C919}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20C5A9DA-A3CC-4C5C-A8B5-E6D77A91C919}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20C5A9DA-A3CC-4C5C-A8B5-E6D77A91C919}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20C5A9DA-A3CC-4C5C-A8B5-E6D77A91C919}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A685F81-0D29-4C59-A5AE-E82FC6DDA770}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A685F81-0D29-4C59-A5AE-E82FC6DDA770}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A685F81-0D29-4C59-A5AE-E82FC6DDA770}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A685F81-0D29-4C59-A5AE-E82FC6DDA770}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6F057DF-8A6B-4B18-A715-F62A62FDDA99}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6F057DF-8A6B-4B18-A715-F62A62FDDA99}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6F057DF-8A6B-4B18-A715-F62A62FDDA99}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6F057DF-8A6B-4B18-A715-F62A62FDDA99}.Release|Any CPU.Build.0 = Release|Any CPU
+		{92061272-63DB-4740-BD95-80E3F508BB8E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92061272-63DB-4740-BD95-80E3F508BB8E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92061272-63DB-4740-BD95-80E3F508BB8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92061272-63DB-4740-BD95-80E3F508BB8E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B908D5E3-9ED2-49DB-A0DF-7D23D5F0673C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B908D5E3-9ED2-49DB-A0DF-7D23D5F0673C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B908D5E3-9ED2-49DB-A0DF-7D23D5F0673C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B908D5E3-9ED2-49DB-A0DF-7D23D5F0673C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{36A2365D-C981-494C-AA85-06EB3C1507F6} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{5A685F81-0D29-4C59-A5AE-E82FC6DDA770} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{A6F057DF-8A6B-4B18-A715-F62A62FDDA99} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{92061272-63DB-4740-BD95-80E3F508BB8E} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B447D48A-8C8A-45A4-89DE-CD60F0E3A7DF}
+	EndGlobalSection
+EndGlobal
